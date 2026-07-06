@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<title>Unsent · For Clinicians</title>
+<style>
+  :root {
+    --obsidian: #0A0A0A;
+    --card: #15120C;         /* warm-biased near-black, chosen not defaulted */
+    --iron: #2A2318;         /* warm border */
+    --ash: #8C867A;          /* warm muted grey */
+    --parchment: #E8E0D0;
+    --parchment-dim: #C9C2B3;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-muted: #8B6914;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
+    --measure: 68ch;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--obsidian);
+    color: var(--parchment);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle brand grain, screen only */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .doc {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 72px 40px 56px;
+    animation: rise 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .doc { animation: none; } }
+
+  /* ---- masthead ---- */
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--iron);
+  }
+  .seal {
+    flex: none;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    box-shadow: inset 0 0 0 4px rgba(201, 168, 76, 0.12);
+  }
+  .eyebrow {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .wordmark {
+    margin: 4px 0 2px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--parchment);
+  }
+  .descriptor {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ash);
+  }
+
+  /* ---- lede ---- */
+  .lede { padding: 40px 0 8px; }
+  .lede-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 1.22;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+    margin: 0 0 18px;
+    color: var(--parchment);
+  }
+  .lede-body {
+    max-width: var(--measure);
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--parchment-dim);
+  }
+
+  /* ---- generic blocks ---- */
+  section { position: relative; }
+  .block { padding-top: 34px; }
+  .block > p { max-width: var(--measure); }
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 14px;
+  }
+
+  /* ---- two-column ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    padding-top: 38px;
+    margin-top: 34px;
+    border-top: 1px solid var(--iron);
+  }
+  .two-col ul { list-style: none; margin: 0; padding: 0; }
+  .two-col li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--parchment-dim);
+  }
+  .two-col li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  .contrast .no li::before { border-color: var(--ash); background: transparent; transform: none; border-radius: 50%; }
+
+  /* ---- guardrails ---- */
+  .guardrails { padding-top: 38px; margin-top: 34px; border-top: 1px solid var(--iron); }
+  .guard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 34px;
+    margin-top: 6px;
+  }
+  .guard dt {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--gold-light);
+    margin-bottom: 5px;
+  }
+  .guard dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--parchment-dim); }
+
+  /* ---- refer ---- */
+  .refer { padding-top: 38px; margin-top: 34px; border-top: 1px solid var(--iron); }
+  .refer > p { max-width: var(--measure); }
+  .url-plate {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 22px 0 26px;
+    padding: 16px 26px;
+    border: 1px solid var(--gold-muted);
+    background: linear-gradient(180deg, rgba(201,168,76,0.06), rgba(201,168,76,0.02));
+  }
+  .url-plate .go {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+  .url-plate .url {
+    font-family: var(--serif);
+    font-size: 24px;
+    letter-spacing: 0.01em;
+    color: var(--gold-light);
+  }
+  .sample {
+    margin: 0 0 22px;
+    padding: 18px 22px;
+    border-left: 2px solid var(--gold);
+    background: var(--card);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--parchment);
+    max-width: var(--measure);
+  }
+  .sample .who {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+  .privacy {
+    max-width: var(--measure);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ash);
+    margin: 0;
+  }
+
+  /* ---- footer ---- */
+  .foot {
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid var(--iron);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ash);
+  }
+  .foot .dot { color: var(--gold-muted); }
+  strong { color: var(--parchment); font-weight: 600; }
+
+  @media (max-width: 620px) {
+    .doc { padding: 48px 24px 40px; }
+    .two-col, .guard-grid { grid-template-columns: 1fr; gap: 22px; }
+    .lede-title { font-size: 23px; }
+    .masthead { gap: 16px; }
+  }
+
+  /* =====================================================================
+     PRINT — invert to a parchment / gold "unsent letter" sheet.
+     Ink-light, one to two pages, on-brand.
+     ===================================================================== */
+  @media print {
+    @page { margin: 15mm 16mm; }
+    :root {
+      --obsidian: #FBF8F1;
+      --card: #F3ECDC;
+      --iron: #D8CDB2;
+      --ash: #6B6250;
+      --parchment: #211C12;
+      --parchment-dim: #3A3324;
+      --gold: #8B6914;
+      --gold-light: #7A5C12;
+      --gold-muted: #B79A55;
+    }
+    body { background: #FBF8F1; color: #211C12; font-size: 10.6px; line-height: 1.5; }
+    .grain { display: none; }
+    .doc { max-width: none; margin: 0; padding: 0; animation: none; }
+    .masthead { padding-bottom: 16px; }
+    .seal { width: 48px; height: 48px; font-size: 17px; box-shadow: inset 0 0 0 3px rgba(139,105,20,0.14); }
+    .wordmark { font-size: 24px; }
+    .lede { padding: 22px 0 4px; }
+    .lede-title { font-size: 18px; margin-bottom: 10px; }
+    .lede-body { font-size: 11px; }
+    .block, .two-col, .guardrails, .refer { padding-top: 18px; margin-top: 18px; }
+    .two-col { gap: 22px; }
+    .two-col li, .guard dd, .refer > p { font-size: 10.4px; }
+    .guard dt { font-size: 12px; }
+    .url-plate { margin: 12px 0 14px; padding: 10px 18px; }
+    .url-plate .url { font-size: 17px; }
+    .sample { font-size: 11px; padding: 12px 16px; }
+    .foot { margin-top: 26px; }
+    section, .masthead, .foot, .url-plate, .sample { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main class="doc therapist">
+
+  <header class="masthead">
+    <div class="seal" aria-hidden="true">UN</div>
+    <div class="mast-text">
+      <p class="eyebrow">For clinicians</p>
+      <h1 class="wordmark">Unsent</h1>
+      <p class="descriptor">A private communication tool from Things Unspoken</p>
+    </div>
+  </header>
+
+  <section class="lede">
+    <h2 class="lede-title">A communication tool for fathers reaching back to an estranged child.</h2>
+    <p class="lede-body">Unsent helps a divorced or separated father with the actual messages he sends his son or daughter, and with the long silences in between. It is not therapy. It's a specialized communication assist tool.</p>
+  </section>
+
+  <section class="block">
+    <p class="label">Concrete skills for the message he cannot send</p>
+    <p>A father in this spot usually knows he wants to reconnect. What he does not have is the wording. He writes three paragraphs and deletes them, or sends something that lands wrong and sets him back further. Unsent works on that exact problem: the message sitting in the draft box, and what to do when it goes unanswered.</p>
+  </section>
+
+  <section class="two-col contrast">
+    <div class="yes">
+      <p class="label">What it does</p>
+      <ul>
+        <li>Turns a father's own situation into concrete, written guidance for the next message he sends.</li>
+        <li>Names the specific patterns in his communication that keep getting in the way.</li>
+        <li>Helps him plan a sequence of small steps, and read silence without spiraling.</li>
+        <li>Gives him a private place to work out a hard message before he sends it.</li>
+      </ul>
+    </div>
+    <div class="no">
+      <p class="label">What it does not</p>
+      <ul>
+        <li>Diagnose or treat. It delivers no clinical modality.</li>
+        <li>Substitute for you. When a question belongs in your office, it says so and redirects.</li>
+        <li>Make claims about his psychological state or the child's.</li>
+        <li>Promise reunification, or any outcome at all.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guardrails">
+    <p class="label">Built with clinical guardrails</p>
+    <div class="guard-grid">
+      <dl class="guard">
+        <dt>Clinical oversight</dt>
+        <dd>A licensed clinician reviews the reasoning the system runs on, from the prompts behind it to sample outputs checked against real test cases. The clinician calibrates the tool and is not in a care relationship with any user.</dd>
+      </dl>
+      <dl class="guard">
+        <dt>Crisis is out of scope, on purpose</dt>
+        <dd>When a message points to real risk, to the father or to the child, the system names its limit and directs him to appropriate help. Handling a crisis is not something it claims to do.</dd>
+      </dl>
+      <dl class="guard">
+        <dt>Accountability over tactics</dt>
+        <dd>When a father's own behavior is part of why the child pulled away, the guidance turns him toward his own accountability. It will not hand him ways to pressure or guilt the child into a response.</dd>
+      </dl>
+      <dl class="guard">
+        <dt>No outcome promises</dt>
+        <dd>Guidance is written in "the pattern tends to show" terms. It never tells a father the child will respond or forgive.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="two-col fit">
+    <div class="yes">
+      <p class="label">A fit for</p>
+      <ul>
+        <li>Fathers of teens and adult children, estranged or distant after divorce or separation.</li>
+        <li>A client who knows what he wants to say but keeps saying it wrong, or freezes and sends nothing.</li>
+        <li>The stretch between sessions, when he is about to send something and you are not in the room.</li>
+      </ul>
+    </div>
+    <div class="no">
+      <p class="label">Keep in session when</p>
+      <ul>
+        <li>There is active risk to the client or the child. The tool redirects, but this is your work.</li>
+        <li>The real work is his own grief or recovery, not the next message. The tool will name that and send him back to you.</li>
+        <li>An open custody or legal matter means wording carries legal weight. Loop in counsel.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="refer">
+    <p class="label">How to recommend it</p>
+    <p>It is free while it is in beta. He answers a few questions and gets written guidance built from what he shared, in about five minutes, with no account and no card.</p>
+
+    <div class="url-plate">
+      <span class="go">Send him to</span>
+      <span class="url">thingsunspoken.com</span>
+    </div>
+
+    <blockquote class="sample">
+      <span class="who">Language you can borrow</span>
+      There is a tool built for exactly this, for figuring out what to actually say to your son. It will not replace what we do here, and it is free to try. Take a look before we meet again and bring me what it gives you.
+    </blockquote>
+
+    <p class="privacy">On privacy: each child is handled as a separate, private case. Unsent is a consumer tool rather than a medical record, and it is not covered by HIPAA, so it is worth telling clients to put in only what they are comfortable sharing.</p>
+  </section>
+
+  <footer class="foot">
+    <span>Unsent</span><span class="dot">·</span>
+    <span>Things Unspoken</span><span class="dot">·</span>
+    <span>thingsunspoken.com</span><span class="dot">·</span>
+    <span>Built by FeelGoodWork</span>
+  </footer>
+
+</main>
+
+</body>
+</html>

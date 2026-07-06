@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<title>Unsent · For You</title>
+<style>
+  :root {
+    --obsidian: #0A0A0A;
+    --card: #15120C;
+    --iron: #2A2318;
+    --ash: #8C867A;
+    --parchment: #E8E0D0;
+    --parchment-dim: #CDC6B6;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-muted: #8B6914;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--obsidian);
+    color: var(--parchment);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .doc {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 84px 44px 60px;
+    text-align: center;
+    animation: rise 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .doc { animation: none; } }
+
+  .seal {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 23px;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    box-shadow: inset 0 0 0 4px rgba(201, 168, 76, 0.12);
+  }
+
+  .from {
+    margin: 20px 0 0;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+
+  .hero {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+    margin: 34px auto 0;
+    max-width: 15ch;
+    color: var(--parchment);
+  }
+  .hero .turn { color: var(--gold-light); font-style: italic; }
+
+  .whisper {
+    margin: 22px auto 0;
+    max-width: 30ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ash);
+  }
+
+  .rule {
+    width: 46px;
+    height: 1px;
+    margin: 40px auto;
+    background: var(--gold-muted);
+  }
+
+  .body {
+    max-width: 46ch;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .body p { margin: 0 0 18px; color: var(--parchment-dim); }
+  .body p.strong { color: var(--parchment); }
+  .body .lead { font-size: 18px; color: var(--parchment); }
+
+  .action {
+    margin: 44px auto 0;
+    max-width: 46ch;
+    padding: 30px 28px;
+    border: 1px solid var(--gold-muted);
+    background: linear-gradient(180deg, rgba(201,168,76,0.06), rgba(201,168,76,0.015));
+  }
+  .action .terms {
+    margin: 0 0 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+  .action .go {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .action .url {
+    display: block;
+    margin: 8px 0 0;
+    font-family: var(--serif);
+    font-size: 30px;
+    letter-spacing: 0.01em;
+    color: var(--gold-light);
+  }
+  .action .also {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--ash);
+  }
+
+  .close {
+    margin: 40px auto 0;
+    max-width: 40ch;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--parchment);
+  }
+
+  .foot {
+    margin-top: 50px;
+    padding-top: 22px;
+    border-top: 1px solid var(--iron);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ash);
+  }
+  .foot .dot { color: var(--gold-muted); }
+
+  @media (max-width: 560px) {
+    .doc { padding: 56px 24px 44px; }
+    .hero { font-size: 27px; }
+    .action .url { font-size: 24px; }
+  }
+
+  /* PRINT — parchment / gold letter sheet, one page */
+  @media print {
+    @page { margin: 18mm; }
+    :root {
+      --obsidian: #FBF8F1;
+      --card: #F3ECDC;
+      --iron: #D8CDB2;
+      --ash: #6B6250;
+      --parchment: #211C12;
+      --parchment-dim: #3A3324;
+      --gold: #8B6914;
+      --gold-light: #7A5C12;
+      --gold-muted: #B79A55;
+    }
+    body { background: #FBF8F1; color: #211C12; font-size: 12px; }
+    .grain { display: none; }
+    .doc { max-width: none; margin: 0; padding: 0; animation: none; }
+    .seal { width: 54px; height: 54px; font-size: 19px; box-shadow: inset 0 0 0 3px rgba(139,105,20,0.14); }
+    .hero { font-size: 26px; margin-top: 26px; }
+    .whisper { font-size: 14px; margin-top: 16px; }
+    .rule { margin: 28px auto; }
+    .body .lead { font-size: 13px; }
+    .action { margin-top: 30px; padding: 20px 22px; break-inside: avoid; }
+    .action .url { font-size: 22px; }
+    .close { font-size: 13px; margin-top: 28px; }
+    .foot { margin-top: 34px; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main class="doc client">
+
+  <div class="seal" aria-hidden="true">UN</div>
+  <p class="from">A private tool from Things Unspoken</p>
+
+  <h1 class="hero">You haven't stopped caring. <span class="turn">You've just run out of words that work.</span></h1>
+  <p class="whisper">The longer you wait, the more the silence says.</p>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="body">
+    <p class="lead strong">Unsent is a private tool for divorced fathers of teens and older who are ready to rebuild but don't know where to start.</p>
+    <p>You don't need the perfect words. You need the right ones, at the right moment.</p>
+    <p>This isn't a template or a formula. It's guidance on your next conversation, built from what you shared. Read it once without deciding anything. Then read it again.</p>
+  </div>
+
+  <div class="action">
+    <p class="terms">Free while it's in beta. No account needed.</p>
+    <p class="go">Go to</p>
+    <span class="url">thingsunspoken.com</span>
+    <p class="also">Your information stays private.</p>
+  </div>
+
+  <p class="close">The distance between you isn't permanent. <span style="color: var(--gold-light);">It just feels that way.</span></p>
+
+  <div class="foot">
+    <span>Unsent</span> <span class="dot">·</span> <span>thingsunspoken.com</span> <span class="dot">·</span> <span>a private tool from Things Unspoken</span>
+  </div>
+
+</main>
+
+</body>
+</html>

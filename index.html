@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsent · Share resources</title>
+<style>
+  :root{
+    --ob:#0A0A0A;--card:#15120C;--iron:#2A2318;--ash:#8C867A;--parch:#E8E0D0;
+    --parchdim:#CDC6B6;--gold:#C9A84C;--goldl:#E8C97A;--goldm:#8B6914;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Code","Segoe UI Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ob);color:var(--parch);font-family:var(--sans);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:640px;margin:0 auto;padding:72px 28px 64px;}
+  .seal{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--gold);
+    display:grid;place-items:center;font-family:var(--serif);font-size:22px;
+    letter-spacing:.06em;color:var(--goldl);box-shadow:inset 0 0 0 4px rgba(201,168,76,.12);}
+  .eyebrow{margin:22px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--gold);}
+  h1{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.2;margin:0 0 12px;
+    text-wrap:balance;}
+  .lede{color:var(--parchdim);margin:0 0 8px;max-width:52ch;}
+  .grid{display:flex;flex-direction:column;gap:14px;margin:36px 0 40px;}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
+    border:1px solid var(--iron);padding:20px 22px;transition:border-color .15s,transform .15s;}
+  a.card:hover{border-color:var(--goldm);transform:translateY(-1px);}
+  a.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .card h2{font-family:var(--serif);font-weight:500;font-size:19px;margin:0 0 5px;color:var(--parch);}
+  .card p{margin:0;font-size:14px;color:var(--ash);}
+  .card .go{float:right;color:var(--gold);font-family:var(--mono);font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;margin-top:3px;}
+  .foot{margin-top:8px;padding-top:24px;border-top:1px solid var(--iron);
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ash);}
+  .foot a{color:var(--goldl);text-decoration:none;}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="seal" aria-hidden="true">UN</div>
+    <p class="eyebrow">Unsent · Things Unspoken</p>
+    <h1>Share resources</h1>
+    <p class="lede">Ready-to-share pages and images for pointing a father toward Unsent, a private communication tool for divorced dads reconnecting with an estranged child. Free while it is in beta.</p>
+
+    <div class="grid">
+      <a class="card" href="./share-kit.html">
+        <span class="go">Open</span>
+        <h2>Share kit for therapists and coaches</h2>
+        <p>Four branded cards plus post and DM copy, ready to grab.</p>
+      </a>
+      <a class="card" href="./for-therapists.html">
+        <span class="go">Open</span>
+        <h2>One-page overview for clinicians</h2>
+        <p>Why and how to recommend Unsent, with guardrails and referral language.</p>
+      </a>
+      <a class="card" href="./for-dads.html">
+        <span class="go">Open</span>
+        <h2>Handout for a father</h2>
+        <p>A quiet, printable page to hand directly to a dad.</p>
+      </a>
+    </div>
+
+    <p class="foot">Unsent · <a href="https://thingsunspoken.com">thingsunspoken.com</a> · built by FeelGoodWork</p>
+  </main>
+</body>
+</html>
